@@ -81,15 +81,6 @@ Search is real and live. `src/app/api/search/route.ts` is a two-line
 and Fumadocs' `RootProvider` supplies the Cmd+K dialog that queries it. The
 endpoint returns indexed headings and page hits in production.
 
-### Clerk is a kill switch, not reader authentication
-
-`@clerk/nextjs` is present but does not gate readers. `proxy.ts` returns early
-unless `VERCEL_ENV === "production"`, then consults `isAppGated()` in
-`src/lib/gates.ts`, which reads `publicMetadata.gates[GATES_APP_ID]` from a
-Clerk organization and caches the answer for 60 seconds. The site is public
-whenever that flag is false. Its purpose is to let a fleet operator take the
-site private from Clerk without a redeploy.
-
 ### SEO and machine-readable surfaces
 
 `src/app/sitemap.ts` derives its URL list from `source.getPages()`, so it cannot
